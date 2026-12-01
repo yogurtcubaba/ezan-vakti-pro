@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Ezan Vakti Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Başlık & Kontroller -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ezan Vakti <span class="badge">PRO</span></h1>
+          <p class="subtitle">Çevrimdışı Astronomik Hesaplama</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="gpsBtn" class="icon-btn" title="GPS ile Konum Bul">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+          </svg>
+          <span>Konumum</span>
+        </button>
+
+        <button id="adhanTestBtn" class="icon-btn" title="Ezan Sesini Test Et">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span id="adhanBtnLabel">Ezan Sesi</span>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" title="Tema Değiştir" aria-label="Tema Değiştir">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Şehir ve Tarih Seçici -->
+    <section class="location-bar card">
+      <div class="select-group">
+        <label for="citySelect">Şehir / İlçe</label>
+        <select id="citySelect"></select>
+      </div>
+      <div class="date-display">
+        <div id="gregorianDate" class="gregorian">--</div>
+        <div id="hijriDate" class="hijri">--</div>
+      </div>
+    </section>
+
+    <!-- Ana Geri Sayım Kartı -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <span class="next-label">Sıradaki Vakit</span>
+          <h2 id="nextPrayerName">--</h2>
+        </div>
+        <div class="live-clock" id="liveClock">00:00:00</div>
+      </div>
+
+      <div class="countdown-wrapper">
+        <div class="countdown-timer" id="countdownTimer">00:00:00</div>
+        <p class="countdown-sub" id="countdownSub">Vaktin girmesine kalan süre</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="prayerProgress" style="width: 0%"></div>
+      </div>
+
+      <div class="hero-footer">
+        <label class="toggle-switch">
+          <input type="checkbox" id="autoAdhanToggle" />
+          <span class="slider"></span>
+          <span>Vakit girince ezan sesi çal</span>
+        </label>
+        <span id="coordsText" class="coords-info">--</span>
+      </div>
+    </section>
+
+    <!-- 6 Vakit Kartları -->
+    <section class="prayers-grid" id="prayersGrid">
+      <!-- JS ile doldurulacak -->
+    </section>
+
+    <!-- Alt Araçlar: Kıble Pusulası & Zikirmatik -->
+    <section class="tools-grid">
+      <!-- Kıble Pusulası -->
+      <div class="card tool-card">
+        <div class="tool-header">
+          <h3>Kıble Pusulası</h3>
+          <span class="pill" id="qiblaAngleBadge">--°</span>
+        </div>
+        <div class="compass-box">
+          <div class="compass-dial" id="compassDial">
+            <span class="dir n">K</span>
+            <span class="dir e">D</span>
+            <span class="dir s">G</span>
+            <span class="dir w">B</span>
+            <div class="qibla-needle" id="qiblaNeedle">
+              <div class="kaaba-marker" title="Kabe Yönü">🕋</div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-footer">
+          <span id="kaabaDistance">Kabe Mesafesi: -- km</span>
+          <button id="compassPermBtn" class="small-btn">Pusula Sensörü</button>
+        </div>
+      </div>
+
+      <!-- Zikirmatik -->
+      <div class="card tool-card">
+        <div class="tool-header">
+          <h3>Dijital Zikirmatik</h3>
+          <div class="target-pills">
+            <button class="target-btn active" data-target="33">33</button>
+            <button class="target-btn" data-target="99">99</button>
+            <button class="target-btn" data-target="0">∞</button>
+          </div>
+        </div>
+
+        <div class="zikr-display">
+          <div class="zikr-count" id="zikrCount">0</div>
+          <div class="zikr-meta">Tur: <span id="zikrLap">0</span> • Hedef: <span id="zikrTargetText">33</span></div>
+        </div>
+
+        <div class="zikr-actions">
+          <button id="zikrTapBtn" class="tap-btn">ZİKİR ÇEK (+1)</button>
+          <button id="zikrResetBtn" class="reset-btn" title="Sıfırla">Sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Ezan Vakti Pro • Diyanet Uyumlu Astronomik Hesaplama Motoru • Tamamen Çevrimdışı Çalışır</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Ezan Vakti Pro",
+  "short_name": "Ezan Vakti",
+  "description": "Çevrimdışı Diyanet uyumlu namaz vakitleri, kıble pusulası ve zikirmatik uygulaması.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "lang": "tr"
+}
